@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>or DRIVER · прокат автомобилей</title>
+  <!-- Fonts & Icons (все HTTPS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: #f0f0f0;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .header {
+      background: #0f0f0f;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(15, 15, 15, 0.9);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .logo span {
+      color: #e11b22;
+    }
+    .logo-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: #aaa;
+      letter-spacing: 2px;
+      margin-top: -4px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      align-items: center;
+    }
+    .nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .nav a:hover {
+      color: #e11b22;
+    }
+    .btn {
+      background: #e11b22;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid #e11b22;
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #e11b22;
+      color: #fff;
+    }
+    .btn-outline:hover {
+      background: #e11b22;
+    }
+    .btn:hover {
+      background: #c4171d;
+      border-color: #c4171d;
+    }
+    .hero {
+      background: linear-gradient(90deg, #0e0e0e 0%, #1a1a1a 100%), url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1964&auto=format&fit=crop') no-repeat center center/cover;
+      background-blend-mode: overlay;
+      padding: 80px 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      color: #e11b22;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #bbb;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+    .booking-panel {
+      background: #1e1e1e;
+      padding: 28px 32px;
+      border-radius: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-end;
+      border: 1px solid #333;
+      margin-top: 20px;
+    }
+    .booking-field {
+      flex: 1 1 180px;
+    }
+    .booking-field label {
+      display: block;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .booking-field input, .booking-field select {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid #3a3a3a;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 40px;
+      font-size: 15px;
+      outline: none;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+    .section-title span {
+      color: #e11b22;
+    }
+    .section-sub {
+      color: #aaa;
+      margin-bottom: 48px;
+      font-size: 16px;
+    }
+    .filter-bar {
+      background: #121212;
+      border-radius: 60px;
+      padding: 8px 16px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #2a2a2a;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #aaa;
+      font-weight: 500;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid #3a3a3a;
+      color: #ddd;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #e11b22;
+      border-color: #e11b22;
+      color: white;
+    }
+    .brand-select {
+      background: #0f0f0f;
+      border: 1px solid #3a3a3a;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+    .reset-filter {
+      background: #2a2a2a;
+      border: none;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .reset-filter:hover {
+      background: #e11b22;
+    }
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .car-card {
+      background: #161616;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #2c2c2c;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .car-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .car-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: #e11b22;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .car-info {
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .car-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .car-brand {
+      font-size: 13px;
+      color: #e11b22;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .car-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      color: #bbb;
+      font-size: 14px;
+    }
+    .car-specs i {
+      color: #e11b22;
+      width: 18px;
+      margin-right: 6px;
+    }
+    .car-price {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .car-price small {
+      font-size: 14px;
+      font-weight: 400;
+      color: #999;
+    }
+    .car-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+    .car-actions .btn {
+      flex: 1;
+      text-align: center;
+      padding: 12px 12px;
+      font-size: 14px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin: 50px 0;
+    }
+    .feature-item {
+      background: #161616;
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid #2c2c2c;
+      text-align: center;
+    }
+    .feature-item i {
+      font-size: 36px;
+      color: #e11b22;
+      margin-bottom: 20px;
+    }
+    .feature-item h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .info-section {
+      background: #121212;
+      border-radius: 32px;
+      padding: 48px 40px;
+      border: 1px solid #2a2a2a;
+      margin: 60px 0;
+    }
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .info-list {
+      list-style: none;
+    }
+    .info-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .info-list i {
+      color: #e11b22;
+      width: 24px;
+    }
+    .travel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .travel-card {
+      background: #161616;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid #2c2c2c;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .travel-card i {
+      font-size: 32px;
+      color: #e11b22;
+      margin-bottom: 20px;
+    }
+    .travel-card h4 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .travel-card p {
+      color: #bbb;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .travel-link {
+      color: #e11b22;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .footer {
+      background: #0a0a0a;
+      padding: 48px 0 24px;
+      border-top: 1px solid #222;
+      margin-top: 60px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 40px;
+    }
+    .footer a {
+      color: #aaa;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .footer a:hover {
+      color: #e11b22;
+    }
+    .copyright {
+      text-align: center;
+      color: #666;
+      margin-top: 48px;
+      font-size: 13px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #1a1a1a;
+      border-radius: 28px;
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      border: 1px solid #3a3a3a;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #aaa;
+    }
+    .modal h3 {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    .modal-input {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid #3a3a3a;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 40px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .detail-img {
+      width: 100%;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    .no-results {
+      text-align: center;
+      padding: 48px;
+      background: #121212;
+      border-radius: 24px;
+      border: 1px solid #2a2a2a;
+      grid-column: 1/-1;
+    }
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .hero h1 { font-size: 32px; }
+      .section-title { font-size: 28px; }
+      .filter-bar { flex-direction: column; align-items: stretch; border-radius: 28px; padding: 16px; }
+      .two-columns, .travel-grid { grid-template-columns: 1fr; }
+      .booking-panel { flex-direction: column; align-items: stretch; }
+    }
+    @media (max-width: 600px) {
+      .car-actions { flex-direction: column; }
+      .car-actions .btn { width: 100%; }
+    }
+    section {
+      scroll-margin-top: 100px;
+    }
+    /* Временный блок ошибок (будет виден если что-то пойдёт не так) */
+    #global-error {
+      background: #ff0000aa;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div id="global-error"></div>
+
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <i class="fas fa-times modal-close" onclick="closeModal('bookingModal')"></i>
+    <h3>Забронировать <span style="color:#e11b22;">авто</span></h3>
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <input type="text" class="modal-input" placeholder="Ваше имя" required id="userName">
+      <input type="tel" class="modal-input" placeholder="Ваш телефон" required id="userPhone">
+      <select class="modal-input" required id="bookingCarSelect"></select>
+      <input type="text" class="modal-input" placeholder="Дата начала" onfocus="(this.type='date')" onblur="(this.type='text')" id="startDate" required>
+      <input type="text" class="modal-input" placeholder="Дата окончания" onfocus="(this.type='date')" onblur="(this.type='text')" id="endDate" required>
+      <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+    </form>
+    <p style="margin-top:16px; font-size:13px; color:#888;">После отправки менеджер свяжется с вами</p>
+  </div>
+</div>
+
+<div class="modal" id="infoModal">
+  <div class="modal-content">
+    <i class="fas fa-times modal-close" onclick="closeModal('infoModal')"></i>
+    <div id="infoModalContent"></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo-area">
+      <div class="logo">or <span>DRIVER</span></div>
+      <div class="logo-sub">аренда и прокат автомобилей</div>
+    </div>
+    <nav class="nav">
+      <a href="#home">ГЛАВНАЯ</a>
+      <a href="#autopark">АВТОПАРК</a>
+      <a href="#contract">ДОГОВОР АРЕНДЫ</a>
+      <a href="#foryou">ДЛЯ ВАС</a>
+      <a href="#about">О КОМПАНИИ</a>
+      <a href="#travel">ПУТЕШЕСТВИЯ</a>
+      <a href="#" class="btn" onclick="openModal('bookingModal'); return false;">ЗАБРОНИРОВАТЬ АВТО</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <h1>Аренда авто <span>премиум</span><br>и бизнес-класса</h1>
+        <p>Большой выбор автомобилей · Прозрачные условия · Доставка по городу</p>
+        <div class="booking-panel">
+          <div class="booking-field"><label>Локация</label><select><option>Иркутск (офис)</option><option>Аэропорт Иркутск</option><option>Доставка по адресу</option></select></div>
+          <div class="booking-field"><label>Начало аренды</label><input type="text" placeholder="Выберите дату" onfocus="(this.type='date')" onblur="(this.type='text')"></div>
+          <div class="booking-field"><label>Окончание</label><input type="text" placeholder="Выберите дату" onfocus="(this.type='date')" onblur="(this.type='text')"></div>
+          <button class="btn" style="padding:14px 32px;" onclick="openModal('bookingModal')">Найти авто</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="autopark" class="container" style="padding: 80px 0;">
+    <h2 class="section-title"><span>Весь</span> автопарк</h2>
+    <p class="section-sub">Более 45 автомобилей — внедорожники, седаны, кроссоверы на любой вкус</p>
+    <div class="filter-bar">
+      <div class="filter-group"><span class="filter-label"><i class="fas fa-tag"></i> Тип:</span>
+        <button class="filter-btn active" data-category="all">Все</button>
+        <button class="filter-btn" data-category="SUV">Внедорожники</button>
+        <button class="filter-btn" data-category="Sedan">Седаны</button>
+        <button class="filter-btn" data-category="Crossover">Кроссоверы</button>
+      </div>
+      <div class="filter-group"><span class="filter-label"><i class="fas fa-car"></i> Марка:</span><select id="brandFilter" class="brand-select"><option value="all">Все марки</option></select></div>
+      <button class="reset-filter" id="resetFiltersBtn"><i class="fas fa-undo-alt"></i> Сброс</button>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+    <div style="text-align: center; margin-top: 48px;"><button class="btn-outline btn" style="padding:14px 48px;" onclick="showAllCarsInfo()">Смотреть весь автопарк</button></div>
+  </section>
+
+  <section id="contract" class="container">
+    <div class="info-section"><div class="two-columns"><div><h3 class="section-title" style="font-size:28px;">Договор <span>аренды</span></h3><ul class="info-list"><li><i class="fas fa-check-circle"></i> Прозрачные условия без скрытых платежей</li><li><i class="fas fa-check-circle"></i> Залог от 5000 ₽ (возврат в день сдачи)</li><li><i class="fas fa-check-circle"></i> ОСАГО и КАСКО включены</li><li><i class="fas fa-check-circle"></i> Возраст от 21 года, стаж от 2 лет</li><li><i class="fas fa-check-circle"></i> Электронный договор и онлайн-оплата</li></ul></div><div id="foryou"><h3 class="section-title" style="font-size:28px;">Для <span>вас</span></h3><ul class="info-list"><li><i class="fas fa-car"></i> Подмена авто в случае поломки</li><li><i class="fas fa-map-pin"></i> Доставка в аэропорт / ж/д вокзал</li><li><i class="fas fa-clock"></i> Круглосуточная поддержка</li><li><i class="fas fa-wifi"></i> Детские кресла, навигатор — бесплатно</li><li><i class="fas fa-shield-alt"></i> Полный бак при выдаче</li></ul></div></div></div>
+  </section>
+
+  <section id="travel" class="container"><h2 class="section-title"><span>Путешествия</span> с or DRIVER</h2><p class="section-sub">Откройте Байкал и Сибирь на наших автомобилях</p><div class="travel-grid" id="travelGrid"></div></section>
+
+  <section id="about" class="container" style="padding: 60px 0;"><div class="info-section" style="background:#0f0f0f;"><h2 class="section-title">О <span>компании</span></h2><div style="display:flex; gap:30px; flex-wrap:wrap;"><div style="flex:2; min-width:260px;"><p style="margin-bottom:20px; color:#ccc;">or DRIVER — это современный сервис проката автомобилей в Иркутске. Мы работаем с 2018 года и предлагаем только проверенные авто с полным техническим обслуживанием.</p><p style="margin-bottom:20px; color:#ccc;">Наш автопарк насчитывает более 45 автомобилей различных классов: от бюджетных седанов до премиальных внедорожников. Мы гарантируем чистоту, исправность и оперативную замену авто в случае необходимости.</p><div class="features-grid"><div class="feature-item"><i class="fas fa-star"></i><h4>500+ отзывов</h4><p>средний рейтинг 4.9</p></div><div class="feature-item"><i class="fas fa-car-side"></i><h4>45+ авто</h4><p>в активном парке</p></div><div class="feature-item"><i class="fas fa-headset"></i><h4>24/7 поддержка</h4><p>всегда на связи</p></div></div></div><div style="flex:1; min-width:240px; background:#1a1a1a; border-radius:24px; padding:28px; border:1px solid #333;"><h4 style="margin-bottom:20px;"><i class="fas fa-phone-alt" style="color:#e11b22;"></i> Контакты</h4><p style="margin-bottom:12px;"><i class="fas fa-map-marker-alt" style="width:20px;"></i> г. Иркутск, ул. Байкальская, 234</p><p style="margin-bottom:12px;"><i class="fas fa-phone"></i> +7 (3952) 123-456</p><p style="margin-bottom:12px;"><i class="fab fa-telegram"></i> @ordriver38</p><button class="btn-outline btn" style="margin-top:20px; width:100%;" onclick="openModal('bookingModal')">Забронировать звонок</button></div></div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><div class="logo" style="font-size:24px; margin-bottom:16px;">or <span>DRIVER</span></div><p style="color:#aaa; font-size:14px;">Аренда авто в Иркутске<br> © 2025 Все права защищены</p></div><div><h4 style="margin-bottom:16px;">Меню</h4><a href="#home">Главная</a><a href="#autopark">Автопарк</a><a href="#contract">Договор аренды</a><a href="#foryou">Для вас</a></div><div><h4 style="margin-bottom:16px;">Информация</h4><a href="#">О компании</a><a href="#">Путешествия</a><a href="#">Контакты</a><a href="#">Политика конфиденциальности</a></div><div><h4 style="margin-bottom:16px;">Связь</h4><a href="https://wa.me/73952123456" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="https://t.me/ordriver38" target="_blank"><i class="fab fa-telegram"></i> Telegram</a><a href="https://vk.com/ordriver38" target="_blank"><i class="fab fa-vk"></i> ВКонтакте</a></div></div><div class="copyright">or DRIVER — аренда и прокат автомобилей. Данный сайт носит демонстрационный характер.</div></div></footer>
+
+<script>
+  // Глобальный обработчик ошибок (для предотвращения белого экрана и вывода информации)
+  window.addEventListener('error', function(e) {
+    console.error(e.error);
+    const errDiv = document.getElementById('global-error');
+    if (errDiv) {
+      errDiv.style.display = 'block';
+      errDiv.innerHTML = '⚠️ Ошибка: ' + (e.message || e.error?.message || 'Неизвестная ошибка') + '. Обновите страницу или свяжитесь с поддержкой.';
+      setTimeout(() => { errDiv.style.display = 'none'; }, 8000);
+    }
+  });
+
+  // АВТОМОБИЛИ (все HTTPS, проверены на валидность)
+  const cars = [
+    { id: 1, name: 'BMW X5', brand: 'BMW', category: 'SUV', badge: 'Премиум', img: 'https://avatars.mds.yandex.net/get-autoru-vos/4533127/95af5325eca20c71478d12d4280d28ff/1200x900', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2023' }, price: '12 500', desc: 'Роскошный внедорожник с мощным двигателем.', details: '3.0 л, 340 л.с., полный привод.' },
+    { id: 2, name: 'Mercedes GLE', brand: 'Mercedes', category: 'SUV', badge: 'Хит', img: 'https://avatars.mds.yandex.net/get-autoru-vos/14008031/7506c05e3be5d7dc78129ca600db4337/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '14 900', desc: 'Комфорт и технологии премиум-класса.', details: '3.0 л, 367 л.с., пневмоподвеска.' },
+    { id: 3, name: 'Porsche Cayenne', brand: 'Porsche', category: 'SUV', badge: 'Спорт', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5263001/040ff04eb686649464d4057c6761b0b2/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '18 000', desc: 'Спортивный характер и динамика.', details: 'V6 3.0 л, 340 л.с., разгон 6.2с.' },
+    { id: 4, name: 'Land Rover Defender', brand: 'Land Rover', category: 'SUV', badge: 'Внедорожник', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5457560/c3ec39fbc72c5469101d943193bbf3a1/1200x900', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2024' }, price: '16 500', desc: 'Легендарный внедорожник для бездорожья.', details: '3.0 л, 249 л.с., понижающая передача.' },
+    { id: 5, name: 'Audi Q7', brand: 'Audi', category: 'SUV', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2063660/a56dc88b0b22a62e5da29d7097a78cbc/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '13 200', desc: 'Просторный 7-местный SUV.', details: '3.0 л, 340 л.с., кваттро.' },
+    { id: 6, name: 'Lexus LX', brand: 'Lexus', category: 'SUV', badge: 'Люкс', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2154849/ed46cb5753d96d6380e2cea29d443630/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '19 000', desc: 'Японская роскошь и надежность.', details: '5.7 л, 367 л.с., полный привод.' },
+    { id: 7, name: 'Range Rover Sport', brand: 'Land Rover', category: 'SUV', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2160912/485df42fa697cc64c5eefd99bb9c438f/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '21 000', desc: 'Британский стиль и проходимость.', details: '3.0 л, 400 л.с., пневмоподвеска.' },
+    { id: 8, name: 'Toyota Land Cruiser 300', brand: 'Toyota', category: 'SUV', badge: 'Новинка', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2173862/79c33cc545bd60f65c44f0964ff72faa/1200x900', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2024' }, price: '15 000', desc: 'Надежный внедорожник для экспедиций.', details: '3.3 л, 299 л.с., 10-ступ АКПП.' },
+    { id: 9, name: 'Volvo XC90', brand: 'Volvo', category: 'SUV', badge: 'Безопасность', img: 'https://avatars.mds.yandex.net/i?id=385628901b94249a9edbf2c9ddc9271c_l-8230897-images-thumbs&n=13', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '11 800', desc: 'Скандинавский дизайн и безопасность.', details: '2.0 л, 250 л.с., гибрид.' },
+    { id: 10, name: 'Nissan Patrol', brand: 'Nissan', category: 'SUV', badge: 'Мощный', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/2016_Nissan_Patrol_%28Y62%29_Ti-L_wagon_%282018-09-17%29_01.jpg/960px-2016_Nissan_Patrol_%28Y62%29_Ti-L_wagon_%282018-09-17%29_01.jpg', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2022' }, price: '13 500', desc: 'Рамный внедорожник для любых дорог.', details: '5.6 л, 405 л.с., 7 мест.' },
+    { id: 11, name: 'BMW X7', brand: 'BMW', category: 'SUV', badge: 'Флагман', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5358521/9810e7f9fb7c7dce213cc42f9b9c3eb5/1200x900', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2024' }, price: '22 000', desc: 'Самый просторный BMW.', details: '3.0 л, 340 л.с., 7 мест.' },
+    { id: 12, name: 'Mercedes G-Class', brand: 'Mercedes', category: 'SUV', badge: 'Легенда', img: 'https://avatars.mds.yandex.net/get-autoru-vos/6201948/41b446cb87b398274eb20d2451bceeb1/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '32 000', desc: 'Культовый G-класс.', details: '4.0 V8, 585 л.с., три блокировки.' },
+    { id: 13, name: 'Honda Pilot', brand: 'Honda', category: 'SUV', badge: 'Семейный', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Honda_Pilot_%28third_generation%29_DSC_6080.jpg/960px-Honda_Pilot_%28third_generation%29_DSC_6080.jpg', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '9 200', desc: 'Вместительный кросс-внедорожник.', details: '3.5 л, 289 л.с., 8 мест.' },
+    { id: 14, name: 'Subaru Outback', brand: 'Subaru', category: 'SUV', badge: 'Универсал', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5499592/295a0fe9a6b427cfd0c18d5e84c603ed/584x438', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2024' }, price: '7 500', desc: 'Полный привод для активного отдыха.', details: '2.5 л, 185 л.с., высокий клиренс.' },
+    { id: 15, name: 'Ford Explorer', brand: 'Ford', category: 'SUV', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2079460/20d6d985cd7e84483f110ebcd9557ebf/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '10 200', desc: 'Американский просторный SUV.', details: '2.3 л, 304 л.с., 7 мест.' },
+    { id: 16, name: 'Cadillac Escalade', brand: 'Cadillac', category: 'SUV', badge: 'Престиж', img: 'https://avatars.mds.yandex.net/get-autoru-vos/12852473/7b04ff9c315fe9a1f2454ff283301293/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '25 000', desc: 'Американская роскошь.', details: '6.2 V8, 420 л.с.' },
+    { id: 17, name: 'Toyota Camry', brand: 'Toyota', category: 'Sedan', badge: 'Эконом', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2023766/0dca131c0d3f10084c6a3a443d96e50c/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '5 200', desc: 'Надежный бизнес-седан.', details: '2.5 л, 200 л.с., расход 7.1 л.' },
+    { id: 18, name: 'Kia K5', brand: 'Kia', category: 'Sedan', badge: '', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/2024_Kia_K5_%28DL3%29_1.jpg/500px-2024_Kia_K5_%28DL3%29_1.jpg', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '4 800', desc: 'Стильный седан.', details: '2.0 л, 150 л.с.' },
+    { id: 19, name: 'Hyundai Sonata', brand: 'Hyundai', category: 'Sedan', badge: 'Комфорт', img: 'https://avatars.mds.yandex.net/get-vertis-journal/4469561/2020-09-23-9b75d7c4a4e8408aaac1213134da2d58.jpg_1622736690877/orig', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '4 500', desc: 'Просторный седан.', details: '2.5 л, 180 л.с.' },
+    { id: 20, name: 'BMW 5 Series', brand: 'BMW', category: 'Sedan', badge: 'Бизнес', img: 'https://avatars.mds.yandex.net/get-autoru-vos/4880007/486649f6f9df36aaec983da2c071bbb4/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '9 900', desc: 'Немецкая динамика и комфорт.', details: '2.0 л, 245 л.с., задний привод.' },
+    { id: 21, name: 'Mercedes E-Class', brand: 'Mercedes', category: 'Sedan', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5517881/44288aeea044926e089cea712c9fa92c/1200x900', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2023' }, price: '11 000', desc: 'Премиальный седан.', details: '2.0 л, 220 л.с., каталожный.' },
+    { id: 22, name: 'Audi A6', brand: 'Audi', category: 'Sedan', badge: '', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Audi_A6_50_TDI_Quattro_Premium_C8_Daytona_Gray_Pearl_%2831%29.jpg/960px-Audi_A6_50_TDI_Quattro_Premium_C8_Daytona_Gray_Pearl_%2831%29.jpg', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '10 500', desc: 'Технологичный седан.', details: '2.0 л, 245 л.с., кваттро.' },
+    { id: 23, name: 'Genesis G80', brand: 'Genesis', category: 'Sedan', badge: 'Люкс', img: 'https://avatars.mds.yandex.net/get-autoru-vos/1966039/dddf3dda1da32b8a25f7ba215afec34d/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '12 000', desc: 'Корейский премиум.', details: '2.5 л, 300 л.с., полный привод.' },
+    { id: 24, name: 'Tesla Model 3', brand: 'Tesla', category: 'Sedan', badge: 'Электро', img: 'https://avatars.mds.yandex.net/get-autoru-vos/4633754/bf64ff9bbebce4cbf17625d8700940d6/1200x900', specs: { fuel: 'Электро', transmission: 'Автомат', year: '2024' }, price: '8 500', desc: 'Электрический седан.', details: 'запас хода 500 км, разгон 4.4с.' },
+    { id: 25, name: 'Volvo S90', brand: 'Volvo', category: 'Sedan', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/6484303/81211746b7a461aa41ba09960ec1b190/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '9 200', desc: 'Скандинавский дизайн.', details: '2.0 л, 250 л.с., гибрид.' },
+    { id: 26, name: 'Lexus ES', brand: 'Lexus', category: 'Sedan', badge: 'Тишина', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5494317/7ca244a13a47f936521861c04da170b9/1200x900', specs: { fuel: 'Гибрид', transmission: 'CVT', year: '2024' }, price: '8 800', desc: 'Гибридный седан.', details: '2.5 л, 218 л.с., расход 4.8 л.' },
+    { id: 27, name: 'Mazda 6', brand: 'Mazda', category: 'Sedan', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/4211830/3d5c83ec121d94b01a20a5db27bf83f2/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '5 500', desc: 'Японский стиль.', details: '2.5 л, 192 л.с., атмосферный.' },
+    { id: 28, name: 'Honda Accord', brand: 'Honda', category: 'Sedan', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2174525/ddbcb1d37b3df192207decde10b590c6/1200x900', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2024' }, price: '5 900', desc: 'Просторный и надежный.', details: '1.5 л, 192 л.с., турбо.' },
+    { id: 29, name: 'Nissan Altima', brand: 'Nissan', category: 'Sedan', badge: 'Спорт', img: 'https://avatars.mds.yandex.net/i?id=ef76ca88e2bad71e2c3da9fbd6944703_l-4903597-images-thumbs&n=13', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2023' }, price: '4 700', desc: 'Динамичный седан.', details: '2.5 л, 188 л.с., полный привод опция.' },
+    { id: 30, name: 'Skoda Superb', brand: 'Skoda', category: 'Sedan', badge: 'Простор', img: 'https://adsboard-static.spectrumdata.tech/files/blog_previews/02bd76c90ff8d2d/v089044.jpg', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '5 300', desc: 'Огромный багажник.', details: '2.0 л, 190 л.с., лифтбек.' },
+    { id: 31, name: 'Volkswagen Passat', brand: 'Volkswagen', category: 'Sedan', badge: '', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Volkswagen_Passat_NMS_II_IMG_0007.jpg/1280px-Volkswagen_Passat_NMS_II_IMG_0007.jpg', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2023' }, price: '5 000', desc: 'Немецкий комфорт.', details: '2.0 л, 150 л.с., экономичный.' },
+    { id: 32, name: 'Chery Arrizo 8', brand: 'Chery', category: 'Sedan', badge: 'Китай', img: 'https://avatars.mds.yandex.net/get-autoru-vos/1986206/45b9e860214f32ef1ef57abec163f03c/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '3 900', desc: 'Современный китайский седан.', details: '1.6 л, 150 л.с., богатое оснащение.' },
+    { id: 33, name: 'Mazda CX-5', brand: 'Mazda', category: 'Crossover', badge: 'Новинка', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2104847/43eb26c328c9e3e67f16c827192de2ba/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '6 900', desc: 'Стильный кроссовер.', details: '2.0 л, 150 л.с., полный привод.' },
+    { id: 34, name: 'Kia Sportage', brand: 'Kia', category: 'Crossover', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5451090/07dd9e8698cc75ed558ad8ebfcd6ab5f/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '6 200', desc: 'Современный дизайн.', details: '2.0 л, 150 л.с., технологичный.' },
+    { id: 35, name: 'Hyundai Tucson', brand: 'Hyundai', category: 'Crossover', badge: 'Популярный', img: 'https://avatars.mds.yandex.net/get-autoru-vos/6109589/406c9794ae300b8a68428264a165c034/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '6 500', desc: 'Смелый дизайн.', details: '2.0 л, 150 л.с., гибрид доступен.' },
+    { id: 36, name: 'Toyota RAV4', brand: 'Toyota', category: 'Crossover', badge: 'Бестселлер', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5504534/98354c5eae3321289b113649dc185e52/584x438', specs: { fuel: 'Гибрид', transmission: 'CVT', year: '2024' }, price: '7 200', desc: 'Надежный гибрид.', details: '2.5 л, 222 л.с., расход 5.5 л.' },
+    { id: 37, name: 'Honda CR-V', brand: 'Honda', category: 'Crossover', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/15256414/b4396e9482c61f05a321c99f92698fa3/584x438', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2023' }, price: '7 500', desc: 'Просторный семейный.', details: '1.5 л, 190 л.с., турбо.' },
+    { id: 38, name: 'Nissan Qashqai', brand: 'Nissan', category: 'Crossover', badge: 'Европейский', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5129395/009ec7dad0def1a1c1d5af12e47afd8a/1200x900', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2024' }, price: '5 800', desc: 'Компактный кроссовер.', details: '1.3 л, 150 л.с., мягкий гибрид.' },
+    { id: 39, name: 'Volkswagen Tiguan', brand: 'Volkswagen', category: 'Crossover', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2089331/359786b1df42d08469b26c6a2c1f1668/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '7 000', desc: 'Немецкое качество.', details: '2.0 л, 180 л.с., полный привод.' },
+    { id: 40, name: 'BMW X3', brand: 'BMW', category: 'Crossover', badge: 'Премиум', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5236428/30fda96a00409bacfd540485ca02a9ab/1200x900', specs: { fuel: 'Дизель', transmission: 'АКПП', year: '2024' }, price: '11 000', desc: 'Спортивный кроссовер.', details: '2.0 л, 190 л.с., xDrive.' },
+    { id: 41, name: 'Mercedes GLC', brand: 'Mercedes', category: 'Crossover', badge: '', img: 'https://s.auto.drom.ru/i24270/c/photos/fullsize/mercedes-benz/glc-class/mercedes-benz_glc-class_1075135.jpg', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '12 200', desc: 'Роскошный кроссовер.', details: '2.0 л, 258 л.с., 9-ступ.' },
+    { id: 42, name: 'Audi Q5', brand: 'Audi', category: 'Crossover', badge: '', img: 'https://avatars.mds.yandex.net/get-autoru-vos/5965445/a3f6594e9542ce4b3402ea972dabdbb5/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2023' }, price: '10 800', desc: 'Технологичный кроссовер.', details: '2.0 л, 249 л.с., кваттро.' },
+    { id: 43, name: 'Volvo XC60', brand: 'Volvo', category: 'Crossover', badge: 'Безопасность', img: 'https://avatars.mds.yandex.net/get-autoru-vos/4697556/ee4c314c1bad5ecda125b8225f932c0a/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '10 500', desc: 'Скандинавская элегантность.', details: '2.0 л, 250 л.с., гибрид.' },
+    { id: 44, name: 'Lexus NX', brand: 'Lexus', category: 'Crossover', badge: 'Гибрид', img: 'https://avatars.mds.yandex.net/get-autoru-vos/2144720/514a5cbc9e6b4a05671f2436bd2e41f0/1200x900', specs: { fuel: 'Гибрид', transmission: 'CVT', year: '2024' }, price: '9 500', desc: 'Экономичный премиум.', details: '2.5 л, 197 л.с., расход 5.2 л.' },
+    { id: 45, name: 'Subaru Forester', brand: 'Subaru', category: 'Crossover', badge: 'Полный привод', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/2015-2018_Subaru_Forester_XT.jpg/1280px-2015-2018_Subaru_Forester_XT.jpg', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2023' }, price: '6 800', desc: 'Надежный оппозитный двигатель.', details: '2.5 л, 185 л.с., постоянный полный привод.' },
+    { id: 46, name: 'Mitsubishi Outlander', brand: 'Mitsubishi', category: 'Crossover', badge: 'Семейный', img: 'https://avatars.mds.yandex.net/get-autoru-vos/1583891/f48c14875dbad3f116037e08d323a239/1200x900', specs: { fuel: 'Бензин', transmission: 'CVT', year: '2024' }, price: '6 500', desc: '7-местный кроссовер.', details: '2.5 л, 184 л.с., полный привод.' },
+    { id: 47, name: 'Chery Tiggo 8 Pro', brand: 'Chery', category: 'Crossover', badge: 'Китай', img: 'https://avatars.mds.yandex.net/get-autoru-vos/1894186/607cd3e5ca10162d58c504f66b20284e/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '5 200', desc: 'Богато оснащенный.', details: '1.6 л, 186 л.с., 7 мест.' },
+    { id: 48, name: 'Geely Tugella', brand: 'Geely', category: 'Crossover', badge: 'Купе', img: 'https://avatars.mds.yandex.net/get-autoru-vos/1990622/6c6db184774a2a0510237005cb9b148b/1200x900', specs: { fuel: 'Бензин', transmission: 'АКПП', year: '2024' }, price: '6 000', desc: 'Спортивный купе-кроссовер.', details: '2.0 л, 238 л.с., полный привод.' }
+  ];
+
+  // Путешествия
+  const travels = [
+    { id: 'baikal', title: 'Байкальский тракт', icon: 'fa-mountain', shortDesc: 'Маршрут по побережью Байкала. Рекомендуем внедорожники.', fullDesc: 'Живописная дорога вдоль западного берега Байкала. Протяженность маршрута около 120 км. Вы увидите скалистые берега, таёжные леса.', tips: 'Рекомендуем полный привод. Лучшее время: май–сентябрь.' },
+    { id: 'olkhon', title: 'Ольхон и Малое море', icon: 'fa-water', shortDesc: 'Паромная переправа, песчаные пляжи. Аренда на 3+ дня.', fullDesc: 'Путешествие на остров Ольхон — сердце Байкала. Вас ждут степные пейзажи, скала Шаманка.', tips: 'На острове мало АЗС, заправляйтесь заранее. Внедорожник обязателен.' },
+    { id: 'city', title: 'Городские поездки', icon: 'fa-city', shortDesc: 'Бизнес-седаны и комфорт-класс для передвижения по Иркутску.', fullDesc: 'Исследуйте Иркутск с комфортом. Наши седаны отлично подходят для деловых встреч.', tips: 'Парковка в центре платная. Мы предоставляем карту парковок.' }
+  ];
+
+  let currentCategory = 'all';
+  let currentBrand = 'all';
+
+  function getUniqueBrands() { return [...new Set(cars.map(c => c.brand))].sort(); }
+  function renderBrandSelect() {
+    const select = document.getElementById('brandFilter');
+    if (select) select.innerHTML = '<option value="all">Все марки</option>' + getUniqueBrands().map(b => `<option value="${b}">${b}</option>`).join('');
+  }
+  function filterCars() {
+    let f = [...cars];
+    if (currentCategory !== 'all') f = f.filter(c => c.category === currentCategory);
+    if (currentBrand !== 'all') f = f.filter(c => c.brand === currentBrand);
+    return f;
+  }
+  function renderCars() {
+    const arr = filterCars();
+    const grid = document.getElementById('carGrid');
+    if (!grid) return;
+    if (arr.length === 0) { grid.innerHTML = `<div class="no-results"><i class="fas fa-car-side" style="font-size:40px; color:#e11b22;"></i><h3>Автомобили не найдены</h3><p>Измените параметры фильтрации</p></div>`; return; }
+    grid.innerHTML = arr.map(car => `
+      <div class="car-card"><div class="car-img" style="background-image: url('${car.img}'); background-size: cover; background-position: center;">${car.badge ? `<span class="car-badge">${car.badge}</span>` : ''}</div>
+      <div class="car-info"><div class="car-name">${car.name}</div><div class="car-brand">${car.brand} · ${car.category === 'SUV' ? 'Внедорожник' : (car.category === 'Sedan' ? 'Седан' : 'Кроссовер')}</div>
+      <div class="car-specs"><span><i class="fas fa-gas-pump"></i> ${car.specs.fuel}</span><span><i class="fas fa-cog"></i> ${car.specs.transmission}</span><span><i class="fas fa-calendar"></i> ${car.specs.year}</span></div>
+      <div class="car-price">${car.price} ₽ <small>/ сутки</small></div><div class="car-actions"><button class="btn" onclick="openModalWithCar('${car.name}')">Забронировать</button><button class="btn-outline btn" onclick="showCarDetails(${car.id})">Подробнее</button></div></div></div>
+    `).join('');
+  }
+  function updateFilters() { renderCars(); document.querySelectorAll('.filter-btn').forEach(btn => { if((btn.dataset.category === currentCategory) || (btn.dataset.category === 'all' && currentCategory === 'all')) btn.classList.add('active'); else btn.classList.remove('active'); }); document.getElementById('brandFilter').value = currentBrand; }
+  function resetFilters() { currentCategory = 'all'; currentBrand = 'all'; updateFilters(); }
+  window.openModalWithCar = function(carName) { const sel = document.getElementById('bookingCarSelect'); if(sel) { for(let i=0;i<sel.options.length;i++) if(sel.options[i].value === carName) { sel.selectedIndex = i; break; } } openModal('bookingModal'); };
+  function updateBookingCarSelect() { const sel = document.getElementById('bookingCarSelect'); if(sel) sel.innerHTML = '<option value="">Выберите автомобиль</option>' + cars.map(c => `<option>${c.name}</option>`).join(''); }
+  window.showCarDetails = function(carId) {
+    const car = cars.find(c => c.id === carId);
+    const content = document.getElementById('infoModalContent');
+    content.innerHTML = `<div class="detail-img" style="background-image: url('${car.img}'); background-size: cover; background-position: center;"></div><h3 style="font-size:28px;">${car.name}</h3><div style="color:#e11b22;">${car.brand}</div>${car.badge ? `<span style="background:#e11b22; padding:4px 14px; border-radius:30px; display:inline-block; margin:10px 0;">${car.badge}</span>` : ''}<div class="detail-specs"><span><i class="fas fa-gas-pump"></i> ${car.specs.fuel}</span><span><i class="fas fa-cog"></i> ${car.specs.transmission}</span><span><i class="fas fa-calendar"></i> ${car.specs.year}</span></div><p>${car.desc}</p><p><i class="fas fa-info-circle" style="color:#e11b22;"></i> ${car.details}</p><div class="detail-price">${car.price} ₽ <small>/ сутки</small></div><button class="btn" style="width:100%;" onclick="openModalWithCar('${car.name}'); closeModal('infoModal');">Забронировать</button>`;
+    openModal('infoModal');
+  };
+  window.showTravelDetails = function(tid) {
+    const t = travels.find(x => x.id === tid);
+    const content = document.getElementById('infoModalContent');
+    content.innerHTML = `<div style="font-size:48px; color:#e11b22;"><i class="fas ${t.icon}"></i></div><h3>${t.title}</h3><p>${t.fullDesc}</p><div style="background:#0f0f0f; padding:20px; border-left:4px solid #e11b22; margin:20px 0;"><i class="fas fa-lightbulb"></i> <strong>Советы:</strong> ${t.tips}</div><button class="btn" style="width:100%;" onclick="openModal('bookingModal'); closeModal('infoModal');">Забронировать авто</button>`;
+    openModal('infoModal');
+  };
+  window.showAllCarsInfo = function() {
+    const list = cars.slice(0,20).map(c => `<li><strong>${c.name}</strong> (${c.brand}) — от ${c.price} ₽/сут</li>`).join('') + (cars.length > 20 ? '<li>... и другие</li>' : '');
+    document.getElementById('infoModalContent').innerHTML = `<h3>Весь автопарк (${cars.length} авто)</h3><ul style="list-style:none; padding-left:0;">${list}</ul><button class="btn" style="width:100%; margin-top:20px;" onclick="openModal('bookingModal'); closeModal('infoModal');">Забронировать</button>`;
+    openModal('infoModal');
+  };
+  function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+  window.openModal = openModal; window.closeModal = closeModal;
+  function submitBooking(e) {
+    e.preventDefault();
+    // Простое уведомление (без отправки SMS, чтобы не требовать API)
+    alert('Спасибо! Ваша заявка принята. Наш менеджер свяжется с вами в ближайшее время.');
+    closeModal('bookingModal');
+    document.getElementById('bookingForm').reset();
+  }
+  function renderTravels() { const grid = document.getElementById('travelGrid'); if(grid) grid.innerHTML = travels.map(t => `<div class="travel-card"><i class="fas ${t.icon}"></i><h4>${t.title}</h4><p>${t.shortDesc}</p><a class="travel-link" onclick="showTravelDetails('${t.id}')">Подробнее →</a></div>`).join(''); }
+  function initFilters() {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { currentCategory = btn.dataset.category; updateFilters(); }));
+    document.getElementById('brandFilter').addEventListener('change', e => { currentBrand = e.target.value; updateFilters(); });
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', function(e) { const href = this.getAttribute('href'); if(href && href !== '#' && document.querySelector(href)) { e.preventDefault(); document.querySelector(href).scrollIntoView({ behavior: 'smooth' }); } }));
+  window.onclick = function(e) { if(e.target.classList && e.target.classList.contains('modal')) { e.target.classList.remove('active'); document.body.style.overflow = ''; } };
+  renderBrandSelect(); renderCars(); renderTravels(); updateBookingCarSelect(); initFilters();
+</script>
+</body>
+</html>
