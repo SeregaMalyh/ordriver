@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>or DRIVER · прокат автомобилей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <i class="fas fa-times modal-close" onclick="closeModal('bookingModal')"></i>
+    <h3>Забронировать <span style="color:#e11b22;">авто</span></h3>
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <input type="text" class="modal-input" placeholder="Ваше имя" required>
+      <input type="tel" class="modal-input" placeholder="Телефон" required>
+      <select class="modal-input" required id="bookingCarSelect"></select>
+      <input type="text" class="modal-input" placeholder="Дата начала" onfocus="(this.type='date')" onblur="(this.type='text')">
+      <input type="text" class="modal-input" placeholder="Дата окончания" onfocus="(this.type='date')" onblur="(this.type='text')">
+      <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+    </form>
+    <p style="margin-top:16px; font-size:13px; color:#888;">Наш менеджер свяжется с вами</p>
+  </div>
+</div>
+
+<div class="modal" id="infoModal">
+  <div class="modal-content">
+    <i class="fas fa-times modal-close" onclick="closeModal('infoModal')"></i>
+    <div id="infoModalContent"></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo-area">
+      <div class="logo">or <span>DRIVER</span></div>
+      <div class="logo-sub">аренда и прокат автомобилей</div>
+    </div>
+    <nav class="nav">
+      <a href="#home">ГЛАВНАЯ</a>
+      <a href="#autopark">АВТОПАРК</a>
+      <a href="#contract">ДОГОВОР АРЕНДЫ</a>
+      <a href="#foryou">ДЛЯ ВАС</a>
+      <a href="#about">О КОМПАНИИ</a>
+      <a href="#travel">ПУТЕШЕСТВИЯ</a>
+      <a href="#" class="btn" onclick="openModal('bookingModal'); return false;">ЗАБРОНИРОВАТЬ АВТО</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <h1>Аренда авто <span>премиум</span><br>и бизнес-класса</h1>
+        <p>Большой выбор автомобилей · Прозрачные условия · Доставка по городу</p>
+        <div class="booking-panel">
+          <div class="booking-field"><label>Локация</label><select><option>Иркутск (офис)</option><option>Аэропорт Иркутск</option><option>Доставка по адресу</option></select></div>
+          <div class="booking-field"><label>Начало аренды</label><input type="text" placeholder="Выберите дату" onfocus="(this.type='date')" onblur="(this.type='text')"></div>
+          <div class="booking-field"><label>Окончание</label><input type="text" placeholder="Выберите дату" onfocus="(this.type='date')" onblur="(this.type='text')"></div>
+          <button class="btn" style="padding:14px 32px;" onclick="openModal('bookingModal')">Найти авто</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="autopark" class="container" style="padding: 80px 0;">
+    <h2 class="section-title"><span>Весь</span> автопарк</h2>
+    <p class="section-sub">Более 45 автомобилей — внедорожники, седаны, кроссоверы на любой вкус</p>
+    <div class="filter-bar">
+      <div class="filter-group"><span class="filter-label"><i class="fas fa-tag"></i> Тип:</span>
+        <button class="filter-btn active" data-category="all">Все</button>
+        <button class="filter-btn" data-category="SUV">Внедорожники</button>
+        <button class="filter-btn" data-category="Sedan">Седаны</button>
+        <button class="filter-btn" data-category="Crossover">Кроссоверы</button>
+      </div>
+      <div class="filter-group"><span class="filter-label"><i class="fas fa-car"></i> Марка:</span><select id="brandFilter" class="brand-select"><option value="all">Все марки</option></select></div>
+      <button class="reset-filter" id="resetFiltersBtn"><i class="fas fa-undo-alt"></i> Сброс</button>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+    <div style="text-align: center; margin-top: 48px;"><button class="btn-outline btn" style="padding:14px 48px;" onclick="showAllCarsInfo()">Смотреть весь автопарк</button></div>
+  </section>
+
+  <section id="contract" class="container">
+    <div class="info-section"><div class="two-columns"><div><h3 class="section-title" style="font-size:28px;">Договор <span>аренды</span></h3><ul class="info-list"><li><i class="fas fa-check-circle"></i> Прозрачные условия без скрытых платежей</li><li><i class="fas fa-check-circle"></i> Залог от 5000 ₽ (возврат в день сдачи)</li><li><i class="fas fa-check-circle"></i> ОСАГО и КАСКО включены</li><li><i class="fas fa-check-circle"></i> Возраст от 21 года, стаж от 2 лет</li><li><i class="fas fa-check-circle"></i> Электронный договор и онлайн-оплата</li></ul></div><div id="foryou"><h3 class="section-title" style="font-size:28px;">Для <span>вас</span></h3><ul class="info-list"><li><i class="fas fa-car"></i> Подмена авто в случае поломки</li><li><i class="fas fa-map-pin"></i> Доставка в аэропорт / ж/д вокзал</li><li><i class="fas fa-clock"></i> Круглосуточная поддержка</li><li><i class="fas fa-wifi"></i> Детские кресла, навигатор — бесплатно</li><li><i class="fas fa-shield-alt"></i> Полный бак при выдаче</li></ul></div></div></div>
+  </section>
+
+  <section id="travel" class="container"><h2 class="section-title"><span>Путешествия</span> с or DRIVER</h2><p class="section-sub">Откройте Байкал и Сибирь на наших автомобилях</p><div class="travel-grid" id="travelGrid"></div></section>
+
+  <section id="about" class="container" style="padding: 60px 0;"><div class="info-section" style="background:#0f0f0f;"><h2 class="section-title">О <span>компании</span></h2><div style="display:flex; gap:30px; flex-wrap:wrap;"><div style="flex:2; min-width:260px;"><p style="margin-bottom:20px; color:#ccc;">or DRIVER — это современный сервис проката автомобилей в Иркутске. Мы работаем с 2018 года и предлагаем только проверенные авто с полным техническим обслуживанием.</p><p style="margin-bottom:20px; color:#ccc;">Наш автопарк насчитывает более 45 автомобилей различных классов: от бюджетных седанов до премиальных внедорожников. Мы гарантируем чистоту, исправность и оперативную замену авто в случае необходимости.</p><div class="features-grid"><div class="feature-item"><i class="fas fa-star"></i><h4>500+ отзывов</h4><p>средний рейтинг 4.9</p></div><div class="feature-item"><i class="fas fa-car-side"></i><h4>45+ авто</h4><p>в активном парке</p></div><div class="feature-item"><i class="fas fa-headset"></i><h4>24/7 поддержка</h4><p>всегда на связи</p></div></div></div><div style="flex:1; min-width:240px; background:#1a1a1a; border-radius:24px; padding:28px; border:1px solid #333;"><h4 style="margin-bottom:20px;"><i class="fas fa-phone-alt" style="color:#e11b22;"></i> Контакты</h4><p style="margin-bottom:12px;"><i class="fas fa-map-marker-alt" style="width:20px;"></i> г. Иркутск, ул. Байкальская, 234</p><p style="margin-bottom:12px;"><i class="fas fa-phone"></i> +7 (3952) 123-456</p><p style="margin-bottom:12px;"><i class="fab fa-telegram"></i> @ordriver38</p><button class="btn-outline btn" style="margin-top:20px; width:100%;" onclick="openModal('bookingModal')">Забронировать звонок</button></div></div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div><div class="logo" style="font-size:24px; margin-bottom:16px;">or <span>DRIVER</span></div><p style="color:#aaa; font-size:14px;">Аренда авто в Иркутске<br> © 2025 Все права защищены</p></div><div><h4 style="margin-bottom:16px;">Меню</h4><a href="#home">Главная</a><a href="#autopark">Автопарк</a><a href="#contract">Договор аренды</a><a href="#foryou">Для вас</a></div><div><h4 style="margin-bottom:16px;">Информация</h4><a href="#">О компании</a><a href="#">Путешествия</a><a href="#">Контакты</a><a href="#">Политика конфиденциальности</a></div><div><h4 style="margin-bottom:16px;">Связь</h4><a href="https://wa.me/73952123456" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="https://t.me/ordriver38" target="_blank"><i class="fab fa-telegram"></i> Telegram</a><a href="https://vk.com/ordriver38" target="_blank"><i class="fab fa-vk"></i> ВКонтакте</a></div></div><div class="copyright">or DRIVER — аренда и прокат автомобилей. Данный сайт носит демонстрационный характер.</div></div></footer>
+
+<script src="cars-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
